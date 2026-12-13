@@ -1,8 +1,10 @@
-export function SectionHeader({ path, title }: { path: string; title: string }) {
+import type { ReactNode } from "react";
+
+export function SectionHeader({ title, aside }: { title: string; aside?: ReactNode }) {
   return (
-    <div className="mb-10">
-      <p className="font-mono text-xs uppercase tracking-widest text-fg-faint">{path}</p>
-      <h2 className="mt-1 text-2xl font-semibold tracking-tight text-fg sm:text-3xl">{title}</h2>
+    <div className="mb-8 flex items-baseline justify-between gap-6">
+      <h2 className="text-lg font-semibold tracking-tight text-fg">{title}</h2>
+      {aside && <div className="text-sm text-fg-faint">{aside}</div>}
     </div>
   );
 }

@@ -16,6 +16,8 @@ export interface Project {
   id: string;
   title: string;
   eyebrow: string;
+  /** "software" = proyek rekayasa perangkat lunak murni; default dianggap proyek data/ML. */
+  track?: "software";
   description: string;
   stack: string[];
   color: ProjectColor;

@@ -6,11 +6,10 @@ type ContactCardProps = {
   label: string;
   value: string;
   href: string;
-  actionLabel: string;
   copyValue: string;
 };
 
-export function ContactCard({ label, value, href, actionLabel, copyValue }: ContactCardProps) {
+export function ContactCard({ label, value, href, copyValue }: ContactCardProps) {
   const [copied, setCopied] = useState(false);
   const isMail = href.startsWith("mailto:");
 
@@ -26,30 +25,23 @@ export function ContactCard({ label, value, href, actionLabel, copyValue }: Cont
   };
 
   return (
-    <div className="flex flex-col justify-between gap-4 rounded-2xl border border-line/60 bg-bg/60 p-5 sm:flex-row sm:items-center">
-      <div>
-        <p className="font-mono text-[11px] uppercase tracking-widest text-fg-faint">{label}</p>
-        <p className="mt-1 text-base font-medium text-fg">{value}</p>
-      </div>
-      <div className="flex shrink-0 gap-2">
-        <button
-          type="button"
-          onClick={handleCopy}
-          className="rounded-full border border-line/60 bg-bg/70 px-4 py-2 text-sm font-medium text-fg-dim transition hover:text-fg"
-        >
-          {copied ? "Copied ✓" : "Copy"}
-        </button>
-
-        <a
-          href={href}
-          target={isMail ? undefined : "_blank"}
-          rel={isMail ? undefined : "noreferrer"}
-          title={isMail ? "Kalau tidak terbuka, gunakan tombol Copy di sebelah" : undefined}
-          className="rounded-full bg-accent-soft px-4 py-2 text-sm font-semibold text-accent transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_6px_18px_-4px_var(--accent)]"
-        >
-          {actionLabel} →
-        </a>
-      </div>
-    </div>
+    <li className="grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1 border-b border-line py-4 sm:grid-cols-[8rem_1fr_auto]">
+      <span className="text-sm text-fg-faint">{label}</span>
+      <a
+        href={href}
+        target={isMail ? undefined : "_blank"}
+        rel={isMail ? undefined : "noreferrer"}
+        className="col-span-2 row-start-2 break-all text-base font-medium text-fg transition-colors hover:text-accent sm:col-span-1 sm:row-start-auto sm:text-lg"
+      >
+        {value}
+      </a>
+      <button
+        type="button"
+        onClick={handleCopy}
+        className="col-start-2 row-start-1 text-sm text-fg-dim transition-colors hover:text-fg sm:col-start-auto sm:row-start-auto"
+      >
+        {copied ? "Copied" : "Copy"}
+      </button>
+    </li>
   );
 }

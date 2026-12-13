@@ -1,22 +1,38 @@
-<svg width="800" height="480" viewBox="0 0 800 480" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="800" height="480" rx="32" fill="#FFF8EA"/>
-  <rect x="72" y="74" width="656" height="332" rx="28" fill="url(#bg)"/>
-  <circle cx="282" cy="226" r="126" fill="#FFFFFF" fill-opacity="0.92"/>
-  <path d="M220 262C220 218 252 186 296 186C340 186 372 218 372 262C372 306 340 338 296 338C252 338 220 306 220 262Z" fill="#F5EED8"/>
-  <path d="M252 240C252 215 272 196 297 196C322 196 342 215 342 240C342 265 322 284 297 284C272 284 252 265 252 240Z" fill="#FFFFFF"/>
-  <path d="M246 270H346" stroke="#2F6B54" stroke-width="12" stroke-linecap="round"/>
-  <rect x="450" y="146" width="198" height="176" rx="20" fill="#FFFFFF" fill-opacity="0.95"/>
-  <rect x="478" y="178" width="132" height="16" rx="8" fill="#1F4B3F" fill-opacity="0.14"/>
-  <rect x="478" y="210" width="108" height="12" rx="6" fill="#2F6B54" fill-opacity="0.22"/>
-  <rect x="478" y="232" width="94" height="12" rx="6" fill="#2F6B54" fill-opacity="0.16"/>
-  <rect x="450" y="338" width="198" height="52" rx="18" fill="#FFFFFF" fill-opacity="0.95"/>
-  <path d="M488 364H618" stroke="#2F6B54" stroke-width="10" stroke-linecap="round"/>
-  <circle cx="626" cy="154" r="16" fill="#2F6B54" fill-opacity="0.16"/>
-  <circle cx="182" cy="336" r="18" fill="#2F6B54" fill-opacity="0.16"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
   <defs>
-    <linearGradient id="bg" x1="108" y1="96" x2="692" y2="396" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FDF8E8"/>
-      <stop offset="1" stop-color="#E6DEBF"/>
-    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#111111"/>
+    </marker>
   </defs>
+  <rect width="1600" height="1000" fill="#f7f7f6"/>
+  <text x="96" y="132" font-size="40" fill="#6b6b6b">SkinCheck · skin lesion screening</text>
+  <rect x="96" y="220" width="380" height="380" fill="#e7c6a6"/>
+  <path d="M236 330 C 290 288, 362 312, 376 372 C 392 436, 346 494, 286 494 C 222 496, 184 454, 192 402 C 196 370, 210 350, 236 330 Z" fill="#7b4b34"/>
+  <path d="M262 362 C 292 348, 330 362, 334 396 C 338 430, 306 452, 280 446 C 254 440, 242 414, 246 392 Z" fill="#5c3424" opacity="0.75"/>
+  <path d="M352 330 C 362 322, 374 326, 372 338" fill="none" stroke="#7b4b34" stroke-width="10" stroke-linecap="round"/>
+  <rect x="166" y="290" width="240" height="240" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="16 12"/>
+  <rect x="96" y="220" width="380" height="380" fill="none" stroke="#111111" stroke-width="2.5"/>
+  <text x="96" y="656" font-size="34" fill="#444444">Camera or upload</text>
+  <text x="96" y="704" font-size="30" fill="#6b6b6b">Trained on HAM10000</text>
+
+  <line x1="490" y1="320" x2="538" y2="320" stroke="#111111" stroke-width="3" marker-end="url(#arrow)"/>
+  
+  <rect x="552" y="220" width="440" height="200" rx="10" fill="#fff" stroke="#111111" stroke-width="2.5"/>
+  <text x="584" y="290" font-size="44" font-weight="600" fill="#111111">Preprocess</text>
+  <text x="584" y="342" font-size="32" font-family="Consolas, 'SF Mono', Menlo, monospace" fill="#6b6b6b">224×224, norm.</text>
+  
+  <line x1="1006" y1="320" x2="1050" y2="320" stroke="#111111" stroke-width="3" marker-end="url(#arrow)"/>
+  
+  <rect x="1064" y="220" width="440" height="200" rx="10" fill="#fff" stroke="#111111" stroke-width="2.5"/>
+  <text x="1096" y="290" font-size="44" font-weight="600" fill="#111111">ResNet50</text>
+  <text x="1096" y="342" font-size="32" font-family="Consolas, 'SF Mono', Menlo, monospace" fill="#6b6b6b">TensorFlow/Keras</text>
+  
+  <line x1="1284" y1="434" x2="1284" y2="530" stroke="#111111" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="552" y="544" width="952" height="340" rx="10" fill="#fff" stroke="#111111" stroke-width="2.5"/>
+  <text x="592" y="638" font-size="40" fill="#111111">Benign</text>
+  <rect x="852" y="604" width="600" height="44" fill="#1d4ed8"/>
+  <text x="592" y="730" font-size="40" fill="#111111">Malignant</text>
+  <rect x="852" y="696" width="140" height="44" fill="#bdbdb8"/>
+  <text x="592" y="836" font-size="32" fill="#6b6b6b">Screening aid, not a diagnosis.</text>
 </svg>

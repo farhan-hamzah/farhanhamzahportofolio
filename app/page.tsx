@@ -1,78 +1,72 @@
 import Link from "next/link";
-import { CompetitionHomeCard } from "@/components/CompetitionHomeCard";
+import { ResultsTable } from "@/components/ResultsTable";
 import { Hero } from "@/components/Hero";
 import { ProjectCard } from "@/components/ProjectCard";
-import { SectionCard } from "@/components/SectionCard";
 import { SectionHeader } from "@/components/SectionHeader";
 import { SectionShell } from "@/components/SectionShell";
 import { competitions } from "@/data/competitions";
 import { projects, inProgress } from "@/data/projects";
 
 export default function Home() {
+  const dataProjects = projects.filter((p) => p.track !== "software");
+  const softwareProjects = projects.filter((p) => p.track === "software");
+
   return (
     <>
       <Hero />
 
-      <SectionShell as="section" id="work" className="py-20">
-        <SectionHeader path="Selected work" title="Projects" />
-        <div className="grid gap-6 sm:grid-cols-2">
-          {projects.map((project) => (
+      <SectionShell id="results" className="pb-20">
+        <SectionHeader
+          title="Competition results"
+          aside={
+            <Link href="/competitions" className="link text-fg">
+              Write-ups
+            </Link>
+          }
+        />
+        <ResultsTable items={competitions} />
+      </SectionShell>
+
+      <SectionShell id="work" className="scroll-mt-6 pb-20">
+        <SectionHeader title="Machine learning & deep learning projects" />
+        <div className="grid gap-x-10 gap-y-14 md:grid-cols-2">
+          {dataProjects.map((project) => (
             <ProjectCard key={project.id} project={project} />
           ))}
         </div>
       </SectionShell>
 
-      <SectionShell as="section" id="competitions" className="pb-20">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-fg-faint">
-              Achievements
-            </p>
-            <h2 className="mt-1 text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
-              Competitions
-            </h2>
-          </div>
-          <Link
-            href="/competitions"
-            className="group inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-4 py-2 text-sm font-semibold text-accent transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_6px_18px_-4px_var(--accent)]"
-          >
-            View all details
-            <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-          </Link>
-        </div>
+      {softwareProjects.length > 0 && (
+        <SectionShell className="pb-20">
+          <SectionHeader title="Software engineering" />
+          <ul className="border-t border-line">
+            {softwareProjects.map((p) => (
+              <li
+                key={p.id}
+                className="grid gap-1 border-b border-line py-4 sm:grid-cols-[14rem_1fr] sm:gap-6"
+              >
+                <Link
+                  href={`/projects/${p.id}`}
+                  className="text-[15px] font-medium text-fg hover:text-accent"
+                >
+                  {p.title}
+                </Link>
+                <div>
+                  <p className="text-[15px] leading-relaxed text-fg-dim">{p.description}</p>
+                  <p className="mt-1 text-sm text-fg-faint">{p.stack.join(", ")}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </SectionShell>
+      )}
 
-        <div className="grid gap-6 md:grid-cols-3">
-          {competitions.map((comp) => (
-            <CompetitionHomeCard key={comp.id} comp={comp} />
-          ))}
-        </div>
-      </SectionShell>
-
-      <SectionShell className="pb-28">
-        <div className="mx-auto max-w-3xl text-center">
-          <h2 className="font-display text-4xl font-semibold text-fg sm:text-5xl">
-            In Progress.
-          </h2>
-          <p className="mx-auto mt-3 max-w-md text-sm text-fg-dim sm:text-base">
-            Currently building — research that continues to shape my direction.
-          </p>
-
-          <SectionCard className="mt-10 p-8 text-left">
-            <p className="font-mono text-[11px] uppercase tracking-widest text-accent">
-              {inProgress.eyebrow}
-            </p>
-            <h3 className="mt-1 font-display text-xl font-semibold text-fg sm:text-2xl">
-              {inProgress.title}
-            </h3>
-            <p className="mt-3 text-sm leading-relaxed text-fg-dim sm:text-base">
-              {inProgress.description}
-            </p>
-            <div className="mt-4 flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs text-fg-faint">
-              {inProgress.stack.map((s) => (
-                <span key={s}>{s}</span>
-              ))}
-            </div>
-          </SectionCard>
+      <SectionShell>
+        <SectionHeader title="Current research" />
+        <div className="max-w-3xl">
+          <h3 className="text-[15px] font-medium text-fg">{inProgress.title}</h3>
+          <p className="mt-2 text-[15px] leading-relaxed text-fg-dim">{inProgress.description}</p>
+          <p className="mt-2 text-sm text-fg-faint">{inProgress.stack.join(", ")}</p>
         </div>
       </SectionShell>
     </>

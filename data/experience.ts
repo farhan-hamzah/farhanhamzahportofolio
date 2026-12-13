@@ -2,6 +2,30 @@ import type { Experience } from "@/lib/types";
 
 export const experiences: Experience[] = [
   {
+    // Judul posisi sengaja mengikuti sertifikat ("Intern - IT Assistant") supaya cocok saat diverifikasi.
+    // Offer letter punya klausul kerahasiaan: jangan tambahkan nama klien, data, atau angka internal di sini.
+    hash: "selaras-group",
+    org: "Selaras Group · Remote",
+    role: "IT Assistant Intern",
+    period: "Jul 2026 — Oct 2026",
+    images: ["/images/experience/selaras/certificate.jpg"],
+    description:
+      "Magang daring (remote) selama tiga bulan di Selaras Group. Meskipun posisinya IT Assistant, sebagian besar pekerjaan saya ada di sisi machine learning: membangun dan mengevaluasi model forecasting serta model machine learning lain untuk kebutuhan perusahaan, dan menguji kualitas output Large Language Model (LLM) lewat eksperimen prompt. Kode dan data bersifat rahasia perusahaan, sehingga repository-nya tidak bisa dibagikan.",
+    highlights: [
+      "Membangun dan mengevaluasi beberapa model machine learning, termasuk model forecasting time-series, untuk kebutuhan perusahaan.",
+      "Menguji berbagai prompt pada Large Language Model (LLM) untuk menilai kualitas output dan mendokumentasikan hasil evaluasinya.",
+      "Menguji fitur aplikasi web serta menyusun dokumentasi teknis dan laporan hasil pengujian.",
+    ],
+    skills: [
+      "Machine Learning",
+      "Time-Series Forecasting",
+      "Model Evaluation",
+      "LLM Evaluation",
+      "Prompt Engineering",
+      "Software Testing",
+    ],
+  },
+  {
     hash: "suvarna-media-informatika",
     org: "PT. Suvarna Media Informatika · Developer Department",
     role: "Data Analyst & Machine Learning Intern",
@@ -113,6 +137,18 @@ export const experiences: Experience[] = [
       "Menyampaikan presentasi internal seputar topik AI terkini kepada sesama anggota lab.",
     ],
     skills: ["Computer Vision", "Research Writing", "Model Evaluation", "Python", "Scikit-learn"],
+  },
+  {
+    // Program masih berjalan (mulai sekitar akhir Oktober 2026) dan sertifikat belum terbit.
+    // Setelah selesai: ganti "Present" dengan bulan selesai dan tambahkan sertifikat ke images.
+    // Angka ~90.000 pendaftar / ~2.000 diterima: simpan sumbernya (email atau pengumuman resmi) untuk verifikasi.
+    hash: "google-student-ambassador",
+    org: "Google Student Ambassador Program",
+    role: "Student Ambassador",
+    period: "Oct 2026 — Present",
+    description:
+      "Terpilih sebagai satu dari sekitar 2.000 Google Student Ambassador dari sekitar 90.000 pendaftar, dan saat ini masih aktif menjalani program. Peran saya memperkenalkan produk dan layanan Google kepada orang-orang di sekitar saya, terutama sesama mahasiswa, tidak hanya Gemini tetapi juga produk Google lainnya.",
+    skills: ["Tech Advocacy", "Communication", "Community Outreach", "Gemini"],
   },
   {
     hash: "practicum-assistant",

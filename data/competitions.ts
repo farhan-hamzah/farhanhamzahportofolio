@@ -22,9 +22,8 @@ export const competitions: Competition[] = [
     color: "peach",
     repo: "https://github.com/farhan-hamzah/LOGIKAUI-2026-UEC-izinkompe",
     images: [
-      "/images/competitions/uec-logikaui-2026/winner-farhan.jpeg",
+      "/images/competitions/uec-logikaui-2026/team-stage.jpg",
       "/images/competitions/uec-logikaui-2026/certificate.jpeg",
-      "/images/competitions/uec-logikaui-2026/winner-rifqi.jpeg",
     ],
   },
   {
@@ -66,7 +65,7 @@ export const competitions: Competition[] = [
     highlights: [
       "Reverse-engineered chat templates, slang aliases, decoy keywords (+0.010 NDCG@5 via empirical Lift filtering), and intent-redirection patterns.",
       "Structured 68,000 long-format (user × module) pairs validated with leak-free 10-Fold GroupKFold strictly grouped by user_id.",
-      "Blended 4 paradigms — Pooled LightGBM Regression, LambdaRank, 17× Per-Module LightGBM, and PyTorch ListNet MLP — achieving 0.67201 CV NDCG@5.",
+      "Blended 4 paradigms (Pooled LightGBM Regression, LambdaRank, 17× Per-Module LightGBM, and PyTorch ListNet MLP), achieving 0.67201 CV NDCG@5.",
     ],
     metrics: ["CV NDCG@5 0.67201", "10-Fold GroupKFold", "4-Model Blend"],
     skills: ["LightGBM", "PyTorch", "ListNet", "NLP / Regex", "Learning-to-Rank"],

@@ -4,7 +4,7 @@ export const projects: Project[] = [
   {
     id: "timeseries-predictive-analytics",
     title: "Enterprise Time-Series Predictive Analytics",
-    eyebrow: "Machine Learning · Enterprise Solutions",
+    eyebrow: "Forecasting · Data analyst internship",
     description:
       "Solusi machine learning untuk time-series predictive analytics berskala besar, berfokus pada automated feature engineering, multi-model evaluation, dan optimasi performa inferensi.",
     stack: [
@@ -49,6 +49,7 @@ export const projects: Project[] = [
   },
   {
     id: "tensorlease",
+    track: "software",
     title: "TensorLease",
     eyebrow: "HPC Retainer Management Platform",
     description:
@@ -84,9 +85,9 @@ export const projects: Project[] = [
     overview:
       "TensorLease adalah platform manajemen retainer HPC yang dirancang untuk memudahkan alur operasional, pembayaran, dan administrasi antar tim dan pengguna.",
     challenge:
-      "Root cause: Midtrans mengirim notifikasi status transaksi lewat callback webhook, tapi request itu bisa dipalsukan siapa saja kalau endpoint-nya tidak divalidasi — status \"paid\" bisa ter-trigger tanpa pembayaran asli. Fix: verifikasi signature key (order_id + status_code + gross_amount + server_key, di-hash SHA512) di setiap callback sebelum update status transaksi ke database, jadi hanya request yang benar-benar dari Midtrans yang bisa mengubah status pembayaran.",
+      "Root cause: Midtrans mengirim notifikasi status transaksi lewat callback webhook, tapi request itu bisa dipalsukan siapa saja kalau endpoint-nya tidak divalidasi, sehingga status \"paid\" bisa ter-trigger tanpa pembayaran asli. Fix: verifikasi signature key (order_id + status_code + gross_amount + server_key, di-hash SHA512) di setiap callback sebelum update status transaksi ke database, jadi hanya request yang benar-benar dari Midtrans yang bisa mengubah status pembayaran.",
     impact:
-      "Dipakai tim TensorLease (kelompok mata kuliah Implementasi Perangkat Lunak) untuk tugas besar — sistem berjalan end-to-end dari alur pemesanan sampai pembayaran dan sudah live di-deploy.",
+      "Dipakai tim TensorLease (kelompok mata kuliah Implementasi Perangkat Lunak) untuk tugas besar. Sistem berjalan end-to-end dari alur pemesanan sampai pembayaran dan sudah live di-deploy.",
     repo: "https://github.com/farhan-hamzah/tubes-impal-kelompok-3",
     live: "https://tensorlease.vercel.app/login",
     meta: {
@@ -153,6 +154,7 @@ export const projects: Project[] = [
   },
   {
     id: "restaurant-ordering",
+    track: "software",
     title: "Restaurant Self-Ordering System",
     eyebrow: "Full-stack Platform",
     description:
@@ -210,7 +212,7 @@ export const projects: Project[] = [
     overview:
       "DigitSketch AI adalah aplikasi web interaktif yang mengenali digit tulisan tangan (0-9) secara real-time lewat kanvas gambar, menggabungkan frontend modern, backend API Go (Gin), dan model deep learning CNN (TensorFlow).",
     challenge:
-      "Tantangan utamanya menghubungkan 3 lapisan berbeda dalam satu alur real-time: canvas dikonversi ke base64 PNG di frontend, dikirim ke backend Go lewat endpoint /predict, lalu backend men-trigger script predict.py sebagai child process (exec.Command) untuk preprocessing dan load model .keras, dan hasil prediksi dikirim balik sebagai JSON — perlu penanganan I/O file sementara (testAngka/digit.png) yang tepat antar proses Go dan Python yang berjalan terpisah.",
+      "Tantangan utamanya menghubungkan 3 lapisan berbeda dalam satu alur real-time: canvas dikonversi ke base64 PNG di frontend, dikirim ke backend Go lewat endpoint /predict, lalu backend men-trigger script predict.py sebagai child process (exec.Command) untuk preprocessing dan load model .keras, dan hasil prediksi dikirim balik sebagai JSON. Ini perlu penanganan I/O file sementara (testAngka/digit.png) yang tepat antar proses Go dan Python yang berjalan terpisah.",
     repo: "https://github.com/farhan-hamzah/-DigitSketch-AI-Web-Based-Handwritten-Digit-Recognition",
     meta: {
       role: "Solo developer (full-stack + model)",
@@ -237,9 +239,9 @@ export const projects: Project[] = [
     overview:
       "SkinCheck adalah aplikasi web yang memanfaatkan Computer Vision dan Deep Learning untuk deteksi dini penyakit kulit dari citra gambar, dibuat untuk lomba Digiwar dengan fokus pemanfaatan AI meningkatkan akses kesehatan.",
     challenge:
-      "Tantangan utamanya menyeimbangkan akurasi model klasifikasi 2 kelas (benign/malignant) dengan komunikasi risiko yang bertanggung jawab — confidence score dan hasil prediksi tidak boleh terkesan sebagai diagnosis medis final, jadi ditambahkan interpretasi risiko dan disclaimer eksplisit bahwa aplikasi ini alat bantu skrining awal, bukan pengganti dokter.",
+      "Tantangan utamanya menyeimbangkan akurasi model klasifikasi 2 kelas (benign/malignant) dengan komunikasi risiko yang bertanggung jawab: confidence score dan hasil prediksi tidak boleh terkesan sebagai diagnosis medis final, jadi ditambahkan interpretasi risiko dan disclaimer eksplisit bahwa aplikasi ini alat bantu skrining awal, bukan pengganti dokter.",
     impact:
-      "Alat bantu skrining awal penyakit kulit yang bisa diakses lewat browser — memberi insight awal sebelum konsultasi ke dokter kulit profesional, dengan potensi dikembangkan untuk klasifikasi jenis penyakit kulit lain.",
+      "Alat bantu skrining awal penyakit kulit yang bisa diakses lewat browser untuk memberi insight awal sebelum konsultasi ke dokter kulit profesional, dengan potensi dikembangkan untuk klasifikasi jenis penyakit kulit lain.",
     repo: "https://github.com/farhan-hamzah/SkinCheck",
     meta: {
       role: "Solo developer (AI & full-stack)",
@@ -283,6 +285,6 @@ export const inProgress: InProgressProject = {
   title: "Multimodal VLM for Chest X-Ray Report Generation",
   eyebrow: "Medical Vision-Language Research",
   description:
-    "Pipeline vision-language yang memasangkan encoder citra chest X-ray dengan language model medis untuk menyusun draf laporan radiologi secara otomatis — menggabungkan BiomedCLIP (frozen ViT encoder, 512-dim) sebagai image encoder, linear projection layer untuk menyelaraskan embedding, dan Gemma-2B yang di-fine-tune dengan LoRA untuk generasi laporan (Findings & Impression) di dataset CheXpert Plus (~223K samples).",
+    "Pipeline vision-language yang memasangkan encoder citra chest X-ray dengan language model medis untuk menyusun draf laporan radiologi secara otomatis. Pipeline ini menggabungkan BiomedCLIP (frozen ViT encoder, 512-dim) sebagai image encoder, linear projection layer untuk menyelaraskan embedding, dan Gemma-2B yang di-fine-tune dengan LoRA untuk generasi laporan (Findings & Impression) di dataset CheXpert Plus (~223K samples).",
   stack: ["BiomedCLIP", "Linear Projection", "Gemma-2B", "LoRA", "PyTorch"],
 };
