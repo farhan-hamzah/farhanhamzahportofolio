@@ -7,5 +7,11 @@
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
-  }
+  },
+  // Tetap aktifkan alamat *.workers.dev supaya link lama tidak mati.
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "farhanhamzah.my.id", "custom_domain": true },
+    { "pattern": "www.farhanhamzah.my.id", "custom_domain": true }
+  ]
 }
