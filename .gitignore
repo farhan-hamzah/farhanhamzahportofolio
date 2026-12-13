@@ -36,3 +36,5 @@ next-env.d.ts
 # Windows OS junk
 desktop.ini
 Thumbs.db
+# wrangler local state
+.wrangler/
