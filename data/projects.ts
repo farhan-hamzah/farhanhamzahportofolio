@@ -48,6 +48,59 @@ export const projects: Project[] = [
     },
   },
   {
+    id: "akesa",
+    title: "AKESA: KTP OCR & Hybrid Blockchain Audit",
+    eyebrow: "KTP OCR · Hybrid blockchain · ASE Lab internship",
+    description:
+      "Platform izin akses data kesehatan antar-rumah sakit. Saya membangun service OCR KTP (PP-OCRv4 di ONNX Runtime) untuk mengisi profil pasien otomatis, dan audit ledger hybrid blockchain (Solidity + Go) yang memblokir data yang dimanipulasi.",
+    stack: [
+      "Python",
+      "FastAPI",
+      "PP-OCRv4",
+      "ONNX Runtime",
+      "Go (Gin)",
+      "Solidity",
+      "Hardhat",
+      "PostgreSQL",
+      "Docker",
+    ],
+    color: "sage",
+    images: [
+      "/images/projects/blockchain-ktp-ocr/cover.jpg",
+      "/images/projects/blockchain-ktp-ocr/poster.jpg",
+      "/images/projects/blockchain-ktp-ocr/certificate.jpg",
+    ],
+    links: [{ label: "GitHub", url: "https://github.com/raffarizzy/Akesa-BE" }],
+    details: [
+      "Membangun service OCR KTP dua lapis: gateway Go (Gin) untuk validasi file (JPG/PNG, maks 15 MB) dan forwarding in-memory, plus service FastAPI yang menjalankan PP-OCRv4 di ONNX Runtime. Model di-load sekali saat startup, dan data KTP tidak pernah di-log.",
+      "Menulis parser yang mengubah hasil OCR menjadi JSON terstruktur untuk seluruh field KTP (NIK, nama, tempat/tanggal lahir, jenis kelamin, alamat, agama, status perkawinan, pekerjaan, kewarganegaraan), dengan fallback dari NIK: kode wilayah Kemendagri untuk tempat lahir, serta tanggal lahir dan jenis kelamin dari digit NIK.",
+      "Menulis smart contract Solidity AkesaAuditLedger (Hardhat, dengan unit test) yang mencatat hash profil pasien, keputusan consent (pending, approved, rejected, revoked), dan log akses data. Yang disimpan on-chain hanya hash; data pasien tetap off-chain.",
+      "Membangun client EVM JSON-RPC di Go dengan ABI encoding manual, yang meng-anchor setiap event audit ke chain secara asinkron di atas hash chain SHA-256 di PostgreSQL. Kalau node blockchain offline, backend tetap jalan dengan ledger lokal.",
+      "Menambahkan verifikasi integritas sebelum data dibuka ke rumah sakit: hash profil dihitung ulang dan dicocokkan dengan ledger. Kalau berbeda, akses diblokir (HTTP 409) dan dicatat sebagai pelanggaran integritas.",
+      "Menulis ulang dokumentasi API backend.",
+    ],
+    overview:
+      "AKESA adalah platform izin akses data kesehatan antar-rumah sakit: rumah sakit mengajukan permintaan, pasien menyetujui per kategori data (identitas, kontak, medis dasar, asuransi) dari ponselnya, dan setiap akses tercatat di audit ledger hybrid blockchain. Dibuat oleh tim Lattice (5 orang) selama magang di Advanced Software Engineering Laboratory, Telkom University. Saya mengerjakan dua komponennya: OCR KTP untuk mengisi profil pasien, dan lapisan audit blockchain.",
+    challenge:
+      "Pasien mengisi formulir yang sama di setiap faskes dan tidak tahu kapan rekam medisnya dibuka atau diubah. Supaya profil cukup diisi sekali, KTP dipindai lalu field-nya diekstrak otomatis. Supaya data tidak bisa diubah diam-diam, setiap perubahan profil dan keputusan consent di-hash dan dicatat di dua lapis: hash chain di PostgreSQL dan smart contract di EVM. Yang masuk ke chain hanya hash, sehingga data pribadi pasien tidak pernah keluar dari database.",
+    impact:
+      "Tim Lattice meraih Best Overall Performance Team di program magang ASE Laboratory. Di sisi OCR, mengganti baseline Faster R-CNN (~2,1 GB) dengan PP-OCRv4 di ONNX Runtime (~15 MB) memangkas waktu inference dari 3–4 detik ke di bawah 300 ms dan kebutuhan RAM dari lebih dari 3 GB ke di bawah 350 MB, sehingga service OCR muat di container dengan batas memori 450 MB.",
+    repo: "https://github.com/raffarizzy/Akesa-BE",
+    meta: {
+      role: "AI & Blockchain Engineer",
+      team: [
+        "Farhan Hamzah",
+        "Raffa Rizky Febryan",
+        "Ahmad Irfan Ma'ruf Maulana",
+        "Ayub Destama Putra",
+        "Grace Jessica",
+      ],
+      duration: "31 Jul 2026 — 12 Nov 2026",
+      context:
+        "Magang Advanced Software Engineering Laboratory, Telkom University. Terdaftar di track Mobile, mengerjakan OCR KTP dan blockchain.",
+    },
+  },
+  {
     id: "tensorlease",
     track: "software",
     title: "TensorLease",

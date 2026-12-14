@@ -38,3 +38,6 @@ desktop.ini
 Thumbs.db
 # wrangler local state
 .wrangler/
+
+# bahan mentah project (tidak di-push)
+_bahan/
